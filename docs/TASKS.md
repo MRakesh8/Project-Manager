@@ -1,0 +1,72 @@
+# DevVault — Project Task Tracker
+
+Status Legend: `NOT STARTED` | `IN PROGRESS` | `TESTING` | `BLOCKED` | `COMPLETED`
+
+---
+
+## Phase 0 — Discovery and Planning (`COMPLETED` upon tracker creation & verification)
+- [x] `P0-01` Inspect development environment (`node v24.14.0`, `pnpm 11.5.2`, `git 2.52.0`, `python 3.13.14`) — `COMPLETED`
+- [x] `P0-02` Confirm protected project boundaries & evaluate `varunyn/Project-Hub` decision — `COMPLETED`
+- [x] `P0-03` Author `docs/PRD.md` — `COMPLETED`
+- [x] `P0-04` Author `docs/ARCHITECTURE.md` — `COMPLETED`
+- [x] `P0-05` Author `docs/DATABASE_DESIGN.md` with ER diagram & RLS design — `COMPLETED`
+- [x] `P0-06` Author `docs/THREAT_MODEL.md` — `COMPLETED`
+- [x] `P0-07` Author `docs/ROADMAP.md` & management docs (`TASKS`, `PROGRESS`, `DECISIONS`, `KNOWN_ISSUES`, `DEPLOYMENT_STATUS`) — `COMPLETED`
+
+## Phase 1 — Monorepo Foundation (`NOT STARTED`)
+- [ ] `P1-01` Initialize pnpm workspace, root `package.json`, `tsconfig.base.json`, ESLint/Prettier config
+- [ ] `P1-02` Scaffold `packages/shared`, `packages/database`, `packages/github`, `packages/portfolio-adapters`, `packages/config`
+- [ ] `P1-03` Scaffold `apps/api` with Zod env validation, Pino logger, `/api/v1/health`
+- [ ] `P1-04` Scaffold `apps/worker` with BullMQ / dev queue runner
+- [ ] `P1-05` Scaffold `apps/web` (Next.js App Router + Tailwind CSS)
+- [ ] `P1-06` Create `.env.example`, `README.md`, and verify lint, typecheck, build
+
+## Phase 2 — Database and Authentication (`NOT STARTED`)
+- [ ] `P2-01` Implement full Drizzle schema (25 tables) & SQL migrations + RLS policies
+- [ ] `P2-02` Implement Google OIDC verification, session management, HTTP-only cookies, CSRF
+- [ ] `P2-03` Implement workspace auto-provisioning & membership middleware
+- [ ] `P2-04` Add auth & cross-tenant isolation integration/unit tests
+
+## Phase 3 — Core Project Management (`NOT STARTED`)
+- [ ] `P3-01` Implement project repository, service, validator, controller, and routes
+- [ ] `P3-02` Implement archive, restore, duplicate, search, filter, sort, pagination, activity logs
+- [ ] `P3-03` Implement project list, detail, create, edit UI & unit/integration tests
+
+## Phase 4 — Technology and Integration Registry (`NOT STARTED`)
+- [ ] `P4-01` Implement technology & integration CRUD APIs + custom categories + reorder
+- [ ] `P4-02` Implement sensitive payload separation & AES-256-GCM encryption helper
+- [ ] `P4-03` Implement technology & integration dashboard tabs and forms
+
+## Phase 5 — Infrastructure Management (`NOT STARTED`)
+- [ ] `P5-01` Implement infrastructure CRUD APIs across FE/BE/DB/hosting/other layers
+- [ ] `P5-02` Implement multi-environment infrastructure UI on project detail
+
+## Phase 6 — GitHub App Integration (`NOT STARTED`)
+- [ ] `P6-01` Implement GitHub App JWT/token client, repo discovery, safe manifest & README parser
+- [ ] `P6-02` Implement draft import, duplicate detection, manual override protection
+- [ ] `P6-03` Implement webhook signature verification, idempotency, BullMQ sync & reconciliation jobs
+- [ ] `P6-04` Implement GitHub connection & import UI
+
+## Phase 7 — Portfolio Adapter System (`NOT STARTED`)
+- [ ] `P7-01` Implement portfolio adapter contract & `rakesh-static-portfolio` adapter
+- [ ] `P7-02` Implement portfolio settings, domain verification (with SSRF guard), publish/hide/reorder
+- [ ] `P7-03` Implement `/public/v1/portfolio/:publicId/projects` with field allowlisting, cache, rate limit
+- [ ] `P7-04` Document integration instructions without touching existing portfolio repository
+
+## Phase 8 — Frontend Completion (`NOT STARTED`)
+- [ ] `P8-01` Complete landing page, dashboard KPIs, settings pages, notifications
+- [ ] `P8-02` Complete responsive layout, skeletons, empty/error states, accessibility polish
+
+## Phase 9 — Security Hardening (`NOT STARTED`)
+- [ ] `P9-01` Audit RLS, auth, cookies, CORS, CSRF, SSRF, webhooks, encryption, logs
+- [ ] `P9-02` Run `pnpm audit`, create `SECURITY.md`, incident response & data protection docs
+
+## Phase 10 — Complete QA and E2E (`NOT STARTED`)
+- [ ] `P10-01` Execute full unit, integration, security, and Playwright E2E test suites
+- [ ] `P10-02` Produce `docs/QA_REPORT.md`
+
+## Phase 11 — Production Deployment Preparation (`NOT STARTED`)
+- [ ] `P11-01` Prepare Vercel, Render API/Worker, Neon, Redis configs, CI workflows, rollback & checklists
+
+## Phase 12 — Production Deployment and Verification (`BLOCKED` — awaiting user authorization & credentials)
+- [ ] `P12-01` User authorization, credentials provisioning, and live deployment verification
