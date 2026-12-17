@@ -1,0 +1,36 @@
+{
+  "name": "devvault",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi-user Developer Project Management & GitHub Intelligence SaaS",
+  "packageManager": "pnpm@11.5.2",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter \"./apps/*\" dev",
+    "dev:api": "pnpm --filter @devvault/api dev",
+    "dev:web": "pnpm --filter @devvault/web dev",
+    "dev:worker": "pnpm --filter @devvault/worker dev",
+    "build": "pnpm -r --workspace-concurrency=1 build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm test:unit && pnpm test:integration",
+    "test:unit": "vitest run tests/unit packages/*/src apps/*/src",
+    "test:integration": "vitest run tests/integration",
+    "test:security": "vitest run tests/security",
+    "db:generate": "pnpm --filter @devvault/database db:generate",
+    "db:migrate": "pnpm --filter @devvault/database db:migrate",
+    "clean": "pnpm -r clean"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.19.0",
+    "vitest": "^2.1.8"
+  }
+}

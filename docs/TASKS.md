@@ -13,13 +13,13 @@ Status Legend: `NOT STARTED` | `IN PROGRESS` | `TESTING` | `BLOCKED` | `COMPLETE
 - [x] `P0-06` Author `docs/THREAT_MODEL.md` — `COMPLETED`
 - [x] `P0-07` Author `docs/ROADMAP.md` & management docs (`TASKS`, `PROGRESS`, `DECISIONS`, `KNOWN_ISSUES`, `DEPLOYMENT_STATUS`) — `COMPLETED`
 
-## Phase 1 — Monorepo Foundation (`NOT STARTED`)
-- [ ] `P1-01` Initialize pnpm workspace, root `package.json`, `tsconfig.base.json`, ESLint/Prettier config
-- [ ] `P1-02` Scaffold `packages/shared`, `packages/database`, `packages/github`, `packages/portfolio-adapters`, `packages/config`
-- [ ] `P1-03` Scaffold `apps/api` with Zod env validation, Pino logger, `/api/v1/health`
-- [ ] `P1-04` Scaffold `apps/worker` with BullMQ / dev queue runner
-- [ ] `P1-05` Scaffold `apps/web` (Next.js App Router + Tailwind CSS)
-- [ ] `P1-06` Create `.env.example`, `README.md`, and verify lint, typecheck, build
+## Phase 1 — Monorepo Foundation (`COMPLETED`)
+- [x] `P1-01` Initialize pnpm workspace, root `package.json`, `tsconfig.base.json`, ESLint/Prettier config — `COMPLETED`
+- [x] `P1-02` Scaffold `packages/shared`, `packages/database`, `packages/github`, `packages/portfolio-adapters`, `packages/config` — `COMPLETED`
+- [x] `P1-03` Scaffold `apps/api` with Zod env validation, Pino logger, `/api/v1/health` — `COMPLETED`
+- [x] `P1-04` Scaffold `apps/worker` with BullMQ / dev queue runner — `COMPLETED`
+- [x] `P1-05` Scaffold `apps/web` (Next.js App Router + Tailwind CSS) — `COMPLETED`
+- [x] `P1-06` Create `.env.example`, `README.md`, and verify lint, typecheck, build — `COMPLETED`
 
 ## Phase 2 — Database and Authentication (`NOT STARTED`)
 - [ ] `P2-01` Implement full Drizzle schema (25 tables) & SQL migrations + RLS policies
