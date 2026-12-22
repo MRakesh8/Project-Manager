@@ -22,6 +22,7 @@ const envSchema = z.object({
     .default('true')
     .transform((v) => v === 'true'),
   GITHUB_APP_ID: z.string().optional(),
+  GITHUB_APP_SLUG: z.string().optional(),
   GITHUB_PRIVATE_KEY: z.string().optional(),
   GITHUB_WEBHOOK_SECRET: z.string().optional(),
   ALLOW_DEV_AUTH_BYPASS: z

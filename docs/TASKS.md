@@ -41,11 +41,11 @@ Status Legend: `NOT STARTED` | `IN PROGRESS` | `TESTING` | `BLOCKED` | `COMPLETE
 - [x] `P5-01` Implement infrastructure CRUD APIs across FE/BE/DB/hosting/other layers — `COMPLETED`
 - [x] `P5-02` Implement multi-environment infrastructure UI on project detail — `COMPLETED`
 
-## Phase 6 — GitHub App Integration (`NOT STARTED`)
-- [ ] `P6-01` Implement GitHub App JWT/token client, repo discovery, safe manifest & README parser
-- [ ] `P6-02` Implement draft import, duplicate detection, manual override protection
-- [ ] `P6-03` Implement webhook signature verification, idempotency, BullMQ sync & reconciliation jobs
-- [ ] `P6-04` Implement GitHub connection & import UI
+## Phase 6 — GitHub App Integration (`COMPLETED`)
+- [x] `P6-01` Implement GitHub App JWT/token client, repo discovery, safe manifest & README parser — `COMPLETED`
+- [x] `P6-02` Implement draft import, duplicate detection, manual override protection — `COMPLETED`
+- [x] `P6-03` Implement webhook signature verification, idempotency, BullMQ sync & reconciliation jobs — `COMPLETED`
+- [x] `P6-04` Implement GitHub connection & import UI — `COMPLETED`
 
 ## Phase 7 — Portfolio Adapter System (`NOT STARTED`)
 - [ ] `P7-01` Implement portfolio adapter contract & `rakesh-static-portfolio` adapter

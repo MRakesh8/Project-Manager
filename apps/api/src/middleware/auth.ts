@@ -28,6 +28,7 @@ declare global {
     interface Request {
       auth?: AuthContext;
       workspace?: WorkspaceContext;
+      rawBody?: Buffer;
     }
   }
 }

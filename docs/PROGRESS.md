@@ -52,3 +52,11 @@
   - Built Google-style `InfrastructurePanel` and `DocumentationPanel` (private Markdown notes & links) wired into `/projects/[projectId]`.
   - Verified `typecheck`, `lint`, `build`, unit tests (6/6), and integration tests (`infrastructure.test.ts` passed).
 - **Next Phase:** Phase 6 — GitHub App Integration.
+
+## 2026-12-22 — Phase 6: GitHub App Integration
+- **Status:** `COMPLETED`
+- **Summary:**
+  - Built `@devvault/github` (`createGitHubAppClient`, `analyzeRepositoryContents`, `verifyGitHubWebhookSignature`) with RS256 App JWT minting, evidence-only manifest detection, HTML-stripped README summarization, and timing-safe HMAC-SHA256 webhook verification.
+  - Built `GitHubService` & `/api/v1/github` endpoints (installation linking, repository discovery, draft-only import, duplicate detection, manual override preservation, upstream archive handling without deleting projects, and idempotent webhook ingestion).
+  - Built `/github` Google-style UI and verified unit (`manifest-analyzer.test.ts`: 2/2) and integration (`github.test.ts`) suites plus full build.
+- **Next Phase:** Phase 7 — Portfolio Adapter System.

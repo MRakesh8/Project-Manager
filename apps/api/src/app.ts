@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import type { DatabaseClient } from '@devvault/database';
+import { createGitHubAppClient, type GitHubAppClient } from '@devvault/github';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express, { type Express } from 'express';
@@ -10,6 +11,7 @@ import type { ApiEnv } from './config/env.js';
 import { createErrorHandler } from './middleware/error-handler.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { createGoogleOidcService, type GoogleOidcService } from './modules/auth/google-oidc.js';
+import { createGitHubRouter } from './modules/github/github.routes.js';
 import { createInfrastructureRouter } from './modules/infrastructure/infrastructure.routes.js';
 import { createIntegrationRouter } from './modules/integrations/integration.routes.js';
 import { createProjectRouter } from './modules/projects/project.routes.js';
@@ -20,6 +22,7 @@ import { createLogger } from './utils/logger.js';
 export interface AppDependencies {
   db?: DatabaseClient;
   googleOidc?: GoogleOidcService;
+  githubClient?: GitHubAppClient;
 }
 
 export function createApp(env: ApiEnv, deps: AppDependencies = {}): Express {
@@ -56,7 +59,14 @@ export function createApp(env: ApiEnv, deps: AppDependencies = {}): Express {
     }),
   );
 
-  app.use(express.json({ limit: '1mb' }));
+  app.use(
+    express.json({
+      limit: '1mb',
+      verify: (req, _res, buf) => {
+        (req as express.Request).rawBody = buf;
+      },
+    }),
+  );
   app.use(cookieParser());
 
   app.use(
@@ -82,8 +92,15 @@ export function createApp(env: ApiEnv, deps: AppDependencies = {}): Express {
 
   if (deps.db) {
     const googleOidc = deps.googleOidc ?? createGoogleOidcService();
+    const githubClient =
+      deps.githubClient ??
+      createGitHubAppClient({
+        appId: env.GITHUB_APP_ID,
+        privateKey: env.GITHUB_PRIVATE_KEY,
+      });
     app.use('/api/v1/auth', createAuthRouter(deps.db, env, googleOidc));
     app.use('/api/v1/workspaces', createWorkspaceRouter(deps.db));
+    app.use('/api/v1/github', createGitHubRouter(deps.db, env, githubClient));
     app.use('/api/v1/projects/:projectId/technologies', createTechnologyRouter(deps.db));
     app.use('/api/v1/projects/:projectId/integrations', createIntegrationRouter(deps.db, env));
     app.use('/api/v1/projects/:projectId/infrastructure', createInfrastructureRouter(deps.db));
