@@ -47,11 +47,11 @@ Status Legend: `NOT STARTED` | `IN PROGRESS` | `TESTING` | `BLOCKED` | `COMPLETE
 - [x] `P6-03` Implement webhook signature verification, idempotency, BullMQ sync & reconciliation jobs — `COMPLETED`
 - [x] `P6-04` Implement GitHub connection & import UI — `COMPLETED`
 
-## Phase 7 — Portfolio Adapter System (`NOT STARTED`)
-- [ ] `P7-01` Implement portfolio adapter contract & `rakesh-static-portfolio` adapter
-- [ ] `P7-02` Implement portfolio settings, domain verification (with SSRF guard), publish/hide/reorder
-- [ ] `P7-03` Implement `/public/v1/portfolio/:publicId/projects` with field allowlisting, cache, rate limit
-- [ ] `P7-04` Document integration instructions without touching existing portfolio repository
+## Phase 7 — Portfolio Adapter System (`COMPLETED`)
+- [x] `P7-01` Implement portfolio adapter contract & `rakesh-static-portfolio` adapter — `COMPLETED`
+- [x] `P7-02` Implement portfolio settings, domain verification (with SSRF guard), publish/hide/reorder — `COMPLETED`
+- [x] `P7-03` Implement `/public/v1/portfolio/:publicId/projects` with field allowlisting, cache, rate limit — `COMPLETED`
+- [x] `P7-04` Document integration instructions without touching existing portfolio repository — `COMPLETED`
 
 ## Phase 8 — Frontend Completion (`NOT STARTED`)
 - [ ] `P8-01` Complete landing page, dashboard KPIs, settings pages, notifications

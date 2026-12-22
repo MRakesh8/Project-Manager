@@ -14,6 +14,14 @@ import { createGoogleOidcService, type GoogleOidcService } from './modules/auth/
 import { createGitHubRouter } from './modules/github/github.routes.js';
 import { createInfrastructureRouter } from './modules/infrastructure/infrastructure.routes.js';
 import { createIntegrationRouter } from './modules/integrations/integration.routes.js';
+import {
+  createSafeDomainVerificationFetcher,
+  type DomainVerificationFetcher,
+} from './modules/portfolio/domain-verifier.js';
+import {
+  createPortfolioRouter,
+  createPublicPortfolioRouter,
+} from './modules/portfolio/portfolio.routes.js';
 import { createProjectRouter } from './modules/projects/project.routes.js';
 import { createTechnologyRouter } from './modules/technologies/technology.routes.js';
 import { createWorkspaceRouter } from './modules/workspaces/workspace.routes.js';
@@ -23,6 +31,7 @@ export interface AppDependencies {
   db?: DatabaseClient;
   googleOidc?: GoogleOidcService;
   githubClient?: GitHubAppClient;
+  domainVerifierFetcher?: DomainVerificationFetcher;
 }
 
 export function createApp(env: ApiEnv, deps: AppDependencies = {}): Express {
@@ -98,9 +107,16 @@ export function createApp(env: ApiEnv, deps: AppDependencies = {}): Express {
         appId: env.GITHUB_APP_ID,
         privateKey: env.GITHUB_PRIVATE_KEY,
       });
+    const domainVerifierFetcher =
+      deps.domainVerifierFetcher ?? createSafeDomainVerificationFetcher();
     app.use('/api/v1/auth', createAuthRouter(deps.db, env, googleOidc));
     app.use('/api/v1/workspaces', createWorkspaceRouter(deps.db));
     app.use('/api/v1/github', createGitHubRouter(deps.db, env, githubClient));
+    app.use('/api/v1/portfolio', createPortfolioRouter(deps.db, domainVerifierFetcher));
+    app.use(
+      '/public/v1/portfolio',
+      createPublicPortfolioRouter(deps.db, domainVerifierFetcher, env.NODE_ENV === 'test'),
+    );
     app.use('/api/v1/projects/:projectId/technologies', createTechnologyRouter(deps.db));
     app.use('/api/v1/projects/:projectId/integrations', createIntegrationRouter(deps.db, env));
     app.use('/api/v1/projects/:projectId/infrastructure', createInfrastructureRouter(deps.db));

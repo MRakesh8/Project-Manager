@@ -60,3 +60,12 @@
   - Built `GitHubService` & `/api/v1/github` endpoints (installation linking, repository discovery, draft-only import, duplicate detection, manual override preservation, upstream archive handling without deleting projects, and idempotent webhook ingestion).
   - Built `/github` Google-style UI and verified unit (`manifest-analyzer.test.ts`: 2/2) and integration (`github.test.ts`) suites plus full build.
 - **Next Phase:** Phase 7 — Portfolio Adapter System.
+
+## 2026-12-22 — Phase 7: Portfolio Adapter System
+- **Status:** `COMPLETED`
+- **Summary:**
+  - Built `@devvault/portfolio-adapters` with `PortfolioAdapter` contract, `toSafeCanonicalPublicProject` sanitizer, `rakesh-static-portfolio` adapter (`.projects-grid`, `.project-card`, `.project-thumb`, `.project-body`, `.tech-row`, `.tech-pill`), and `generic-json-v1`.
+  - Implemented `PortfolioService`, SSRF-hardened `DomainVerificationFetcher` (DNS private-IP check + `redirect: 'error'`), `/api/v1/portfolio/*`, and `/public/v1/portfolio/:publicId/projects` with caching headers and rate limiting.
+  - Built `/portfolio` Google-style UI and `docs/PORTFOLIO_ADAPTER_GUIDE.md` without modifying any existing portfolio repository.
+  - Verified `typecheck`, `lint`, `build`, unit (`portfolio-adapters.test.ts`: 2/2), and integration (`portfolio.test.ts`) suites.
+- **Next Phase:** Phase 8 — Frontend Completion.
