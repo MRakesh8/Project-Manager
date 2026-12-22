@@ -19,6 +19,7 @@ out/
 # Logs & runtime
 logs/
 *.log
+*.tsbuildinfo
 npm-debug.log*
 pnpm-debug.log*
 

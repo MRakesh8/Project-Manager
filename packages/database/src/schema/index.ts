@@ -1,2 +1,5 @@
-// Schema tables will be expanded in Phase 2
-export const SCHEMA_VERSION = '0.1.0';
+export * from './identity.js';
+export * from './projects.js';
+export * from './github.js';
+export * from './portfolio.js';
+export * from './operations.js';

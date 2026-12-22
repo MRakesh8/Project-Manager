@@ -21,11 +21,11 @@ Status Legend: `NOT STARTED` | `IN PROGRESS` | `TESTING` | `BLOCKED` | `COMPLETE
 - [x] `P1-05` Scaffold `apps/web` (Next.js App Router + Tailwind CSS) — `COMPLETED`
 - [x] `P1-06` Create `.env.example`, `README.md`, and verify lint, typecheck, build — `COMPLETED`
 
-## Phase 2 — Database and Authentication (`NOT STARTED`)
-- [ ] `P2-01` Implement full Drizzle schema (25 tables) & SQL migrations + RLS policies
-- [ ] `P2-02` Implement Google OIDC verification, session management, HTTP-only cookies, CSRF
-- [ ] `P2-03` Implement workspace auto-provisioning & membership middleware
-- [ ] `P2-04` Add auth & cross-tenant isolation integration/unit tests
+## Phase 2 — Database and Authentication (`COMPLETED`)
+- [x] `P2-01` Implement full Drizzle schema (25 tables) & SQL migrations + RLS policies — `COMPLETED`
+- [x] `P2-02` Implement Google OIDC verification, session management, HTTP-only cookies, CSRF — `COMPLETED`
+- [x] `P2-03` Implement workspace auto-provisioning & membership middleware — `COMPLETED`
+- [x] `P2-04` Add auth & cross-tenant isolation integration/unit tests — `COMPLETED`
 
 ## Phase 3 — Core Project Management (`NOT STARTED`)
 - [ ] `P3-01` Implement project repository, service, validator, controller, and routes

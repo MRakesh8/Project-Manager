@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import type { DatabaseClient } from '@devvault/database';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express, { type Express } from 'express';
@@ -7,9 +8,17 @@ import helmet from 'helmet';
 import { pinoHttp } from 'pino-http';
 import type { ApiEnv } from './config/env.js';
 import { createErrorHandler } from './middleware/error-handler.js';
+import { createAuthRouter } from './modules/auth/auth.routes.js';
+import { createGoogleOidcService, type GoogleOidcService } from './modules/auth/google-oidc.js';
+import { createWorkspaceRouter } from './modules/workspaces/workspace.routes.js';
 import { createLogger } from './utils/logger.js';
 
-export function createApp(env: ApiEnv): Express {
+export interface AppDependencies {
+  db?: DatabaseClient;
+  googleOidc?: GoogleOidcService;
+}
+
+export function createApp(env: ApiEnv, deps: AppDependencies = {}): Express {
   const app = express();
   const logger = createLogger(env.NODE_ENV === 'test' ? 'silent' : env.LOG_LEVEL);
 
@@ -50,7 +59,7 @@ export function createApp(env: ApiEnv): Express {
     '/api/v1',
     rateLimit({
       windowMs: 60 * 1000,
-      max: 120,
+      max: env.NODE_ENV === 'test' ? 1000 : 120,
       standardHeaders: true,
       legacyHeaders: false,
     }),
@@ -62,9 +71,16 @@ export function createApp(env: ApiEnv): Express {
       service: 'devvault-api',
       version: '0.1.0',
       environment: env.NODE_ENV,
+      databaseConfigured: Boolean(deps.db),
       timestamp: new Date().toISOString(),
     });
   });
+
+  if (deps.db) {
+    const googleOidc = deps.googleOidc ?? createGoogleOidcService();
+    app.use('/api/v1/auth', createAuthRouter(deps.db, env, googleOidc));
+    app.use('/api/v1/workspaces', createWorkspaceRouter(deps.db));
+  }
 
   app.use((_req, res) => {
     res.status(404).json({

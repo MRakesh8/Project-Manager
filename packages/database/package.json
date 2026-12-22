@@ -9,6 +9,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js"
     }
   },
   "scripts": {
@@ -26,6 +30,7 @@
   },
   "devDependencies": {
     "@devvault/config": "workspace:*",
+    "@electric-sql/pglite": "^0.6.3",
     "@types/pg": "^8.11.10",
     "drizzle-kit": "^0.30.1",
     "typescript": "^5.7.2"
