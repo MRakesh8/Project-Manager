@@ -3,21 +3,48 @@
 @tailwind utilities;
 
 :root {
-  --background: 222 47% 6%;
-  --foreground: 210 40% 98%;
-  --card: 222 47% 9%;
-  --card-foreground: 210 40% 98%;
-  --primary: 217 91% 60%;
-  --primary-foreground: 222 47% 6%;
-  --secondary: 217 33% 16%;
-  --secondary-foreground: 210 40% 98%;
-  --muted: 217 33% 14%;
-  --muted-foreground: 215 20% 65%;
-  --border: 217 33% 18%;
+  --background: 210 17% 98%;
+  --foreground: 225 6% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 225 6% 13%;
+  --primary: 214 82% 51%;
+  --primary-foreground: 0 0% 100%;
+  --primary-soft: 214 95% 95%;
+  --primary-soft-foreground: 214 78% 46%;
+  --secondary: 220 14% 96%;
+  --secondary-foreground: 225 6% 13%;
+  --muted: 220 14% 96%;
+  --muted-foreground: 216 5% 39%;
+  --border: 214 14% 86%;
+}
+
+.dark {
+  --background: 240 4% 8%;
+  --foreground: 220 13% 91%;
+  --card: 225 6% 13%;
+  --card-foreground: 220 13% 91%;
+  --primary: 217 89% 76%;
+  --primary-foreground: 225 6% 13%;
+  --primary-soft: 217 45% 22%;
+  --primary-soft-foreground: 217 89% 82%;
+  --secondary: 225 6% 17%;
+  --secondary-foreground: 220 13% 91%;
+  --muted: 225 6% 16%;
+  --muted-foreground: 218 8% 66%;
+  --border: 225 6% 24%;
 }
 
 body {
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  font-family:
+    'Google Sans',
+    'Inter',
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
 }

@@ -27,10 +27,10 @@ Status Legend: `NOT STARTED` | `IN PROGRESS` | `TESTING` | `BLOCKED` | `COMPLETE
 - [x] `P2-03` Implement workspace auto-provisioning & membership middleware — `COMPLETED`
 - [x] `P2-04` Add auth & cross-tenant isolation integration/unit tests — `COMPLETED`
 
-## Phase 3 — Core Project Management (`NOT STARTED`)
-- [ ] `P3-01` Implement project repository, service, validator, controller, and routes
-- [ ] `P3-02` Implement archive, restore, duplicate, search, filter, sort, pagination, activity logs
-- [ ] `P3-03` Implement project list, detail, create, edit UI & unit/integration tests
+## Phase 3 — Core Project Management (`COMPLETED`)
+- [x] `P3-01` Implement project repository, service, validator, controller, and routes — `COMPLETED`
+- [x] `P3-02` Implement archive, restore, duplicate, search, filter, sort, pagination, activity logs — `COMPLETED`
+- [x] `P3-03` Implement project list, detail, create, edit UI & unit/integration tests — `COMPLETED`
 
 ## Phase 4 — Technology and Integration Registry (`NOT STARTED`)
 - [ ] `P4-01` Implement technology & integration CRUD APIs + custom categories + reorder

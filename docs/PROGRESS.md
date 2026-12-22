@@ -27,3 +27,11 @@
   - Implemented Google OIDC ID token verification (`jose`), opaque HTTP-only cookie sessions with SHA-256 DB storage, sliding expiration, CSRF double-submit verification, and automatic private workspace provisioning.
   - Verified with unit (`crypto.test.ts`: 3/3) and integration (`auth-and-rls.test.ts`: real PGlite PostgreSQL + RS256 OIDC + RLS isolation verified).
 - **Next Phase:** Phase 3 — Core Project Management (with Google-style Material 3 UI/UX).
+
+## 2026-12-22 — Phase 3: Core Project Management
+- **Status:** `COMPLETED`
+- **Summary:**
+  - Built modular `ProjectRepository`, `ProjectService`, `project.routes.ts`, and `audit.service.ts` with workspace RLS enforcement, `manualOverrides` tracking, archive/restore, duplicate as draft, search/filter/sort/pagination, and private notes/links.
+  - Built Google Material 3 / Workspace UI shell (`WorkspaceShell`, light/dark theme toggle, omnibox search, `/login`, `/dashboard`, `/projects`, `/projects/[projectId]`, `ProjectFormModal`, `ConfirmDialog`, `ToastProvider`).
+  - Verified `typecheck`, `lint`, `build`, unit tests (6/6), and integration tests (`projects.test.ts` passed).
+- **Next Phase:** Phase 4 — Technology and Integration Registry.
