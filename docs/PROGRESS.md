@@ -69,3 +69,11 @@
   - Built `/portfolio` Google-style UI and `docs/PORTFOLIO_ADAPTER_GUIDE.md` without modifying any existing portfolio repository.
   - Verified `typecheck`, `lint`, `build`, unit (`portfolio-adapters.test.ts`: 2/2), and integration (`portfolio.test.ts`) suites.
 - **Next Phase:** Phase 8 — Frontend Completion.
+
+## 2026-12-22 — Phase 8: Frontend Completion
+- **Status:** `COMPLETED`
+- **Summary:**
+  - Completed Google Material 3 / Workspace styled landing page (`/`), `/settings` (profile, workspace editing, notifications inbox, active session management), and `/api/v1/notifications`.
+  - Enforced conditional project detail tabs (`GitHub Sync` and `Portfolio Publishing` only appear when connected/applicable).
+  - Verified `typecheck`, `lint`, unit (10/10), integration (7/7), and Next.js production build across all 10 routes.
+- **Next Phase:** Phase 9 — Security Hardening.

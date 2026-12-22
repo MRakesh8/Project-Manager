@@ -53,9 +53,9 @@ Status Legend: `NOT STARTED` | `IN PROGRESS` | `TESTING` | `BLOCKED` | `COMPLETE
 - [x] `P7-03` Implement `/public/v1/portfolio/:publicId/projects` with field allowlisting, cache, rate limit — `COMPLETED`
 - [x] `P7-04` Document integration instructions without touching existing portfolio repository — `COMPLETED`
 
-## Phase 8 — Frontend Completion (`NOT STARTED`)
-- [ ] `P8-01` Complete landing page, dashboard KPIs, settings pages, notifications
-- [ ] `P8-02` Complete responsive layout, skeletons, empty/error states, accessibility polish
+## Phase 8 — Frontend Completion (`COMPLETED`)
+- [x] `P8-01` Complete landing page, dashboard KPIs, settings pages, notifications — `COMPLETED`
+- [x] `P8-02` Complete responsive layout, skeletons, empty/error states, accessibility polish — `COMPLETED`
 
 ## Phase 9 — Security Hardening (`NOT STARTED`)
 - [ ] `P9-01` Audit RLS, auth, cookies, CORS, CSRF, SSRF, webhooks, encryption, logs

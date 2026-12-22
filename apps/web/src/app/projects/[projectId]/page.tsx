@@ -47,6 +47,7 @@ interface ProjectDetail {
   devStatus: DevelopmentStatus;
   pubStatus: PublicationStatus;
   importSource: string;
+  githubRepoRecordId: string | null;
   archivedAt: string | null;
   tags: string[];
   technologies: TechnologyItem[];
@@ -58,7 +59,14 @@ interface ProjectDetail {
   updatedAt: string;
 }
 
-type DetailTab = 'overview' | 'technologies' | 'integrations' | 'infrastructure' | 'documentation';
+type DetailTab =
+  | 'overview'
+  | 'technologies'
+  | 'integrations'
+  | 'infrastructure'
+  | 'documentation'
+  | 'github'
+  | 'portfolio';
 
 export default function ProjectDetailPage() {
   const params = useParams<{ projectId: string }>();
@@ -73,6 +81,15 @@ export default function ProjectDetailPage() {
   const projectQuery = useQuery({
     queryKey: ['projects', 'detail', params.projectId],
     queryFn: () => apiFetch<{ project: ProjectDetail }>(`/api/v1/projects/${params.projectId}`),
+  });
+
+  const portfolioQuery = useQuery({
+    queryKey: ['portfolio', 'integrations'],
+    queryFn: () =>
+      apiFetch<{ integrations: Array<{ id: string; name: string }> }>(
+        '/api/v1/portfolio/integrations',
+      ),
+    retry: false,
   });
 
   const updateProject = useMutation({
@@ -211,7 +228,7 @@ export default function ProjectDetailPage() {
                 </div>
               </div>
 
-              {/* Google Material Underline Tabs */}
+              {/* Google Material Underline Tabs (conditional tabs only when connected/enabled) */}
               <div className="mt-6 flex gap-6 overflow-x-auto border-b border-border">
                 {(
                   [
@@ -220,7 +237,13 @@ export default function ProjectDetailPage() {
                     ['integrations', `APIs & Integrations (${project.integrations.length})`],
                     ['infrastructure', `Infrastructure (${project.infrastructure.length})`],
                     ['documentation', `Notes & Links (${project.notes.length + project.links.length})`],
-                  ] as const
+                    ...(project.importSource === 'github' || project.githubRepoRecordId
+                      ? ([['github', 'GitHub Sync']] as const)
+                      : []),
+                    ...((portfolioQuery.data?.integrations.length ?? 0) > 0
+                      ? ([['portfolio', 'Portfolio Publishing']] as const)
+                      : []),
+                  ] as ReadonlyArray<readonly [DetailTab, string]>
                 ).map(([tabKey, label]) => (
                   <button
                     key={tabKey}
@@ -281,6 +304,32 @@ export default function ProjectDetailPage() {
                     notes={project.notes}
                     links={project.links}
                   />
+                )}
+
+                {activeTab === 'github' && (
+                  <div className="rounded-xl border border-border bg-muted/30 p-4 text-xs">
+                    <p className="font-medium">Connected via GitHub App</p>
+                    <p className="mt-1 text-muted-foreground">
+                      Manage repository sync jobs and manual override protection in{' '}
+                      <Link href="/github" className="text-primary hover:underline">
+                        GitHub Intelligence
+                      </Link>
+                      .
+                    </p>
+                  </div>
+                )}
+
+                {activeTab === 'portfolio' && (
+                  <div className="rounded-xl border border-border bg-muted/30 p-4 text-xs">
+                    <p className="font-medium">Portfolio Adapter Publishing</p>
+                    <p className="mt-1 text-muted-foreground">
+                      Publish, hide, or reorder this project across your connected portfolios in{' '}
+                      <Link href="/portfolio" className="text-primary hover:underline">
+                        Portfolio Adapters
+                      </Link>
+                      .
+                    </p>
+                  </div>
                 )}
               </div>
             </div>

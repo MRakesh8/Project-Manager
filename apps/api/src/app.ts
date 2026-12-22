@@ -14,6 +14,7 @@ import { createGoogleOidcService, type GoogleOidcService } from './modules/auth/
 import { createGitHubRouter } from './modules/github/github.routes.js';
 import { createInfrastructureRouter } from './modules/infrastructure/infrastructure.routes.js';
 import { createIntegrationRouter } from './modules/integrations/integration.routes.js';
+import { createNotificationRouter } from './modules/notifications/notification.routes.js';
 import {
   createSafeDomainVerificationFetcher,
   type DomainVerificationFetcher,
@@ -111,6 +112,7 @@ export function createApp(env: ApiEnv, deps: AppDependencies = {}): Express {
       deps.domainVerifierFetcher ?? createSafeDomainVerificationFetcher();
     app.use('/api/v1/auth', createAuthRouter(deps.db, env, googleOidc));
     app.use('/api/v1/workspaces', createWorkspaceRouter(deps.db));
+    app.use('/api/v1/notifications', createNotificationRouter(deps.db));
     app.use('/api/v1/github', createGitHubRouter(deps.db, env, githubClient));
     app.use('/api/v1/portfolio', createPortfolioRouter(deps.db, domainVerifierFetcher));
     app.use(
