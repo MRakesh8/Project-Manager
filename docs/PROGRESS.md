@@ -44,3 +44,11 @@
   - Built Google-style `TechnologiesPanel` and `IntegrationsPanel` UI components wired into `/projects/[projectId]`.
   - Verified `typecheck`, `lint`, `build`, and integration test (`tech-and-integrations.test.ts` passed).
 - **Next Phase:** Phase 5 — Infrastructure Management.
+
+## 2026-12-22 — Phase 5: Infrastructure Management
+- **Status:** `COMPLETED`
+- **Summary:**
+  - Implemented `/api/v1/projects/:projectId/infrastructure` CRUD & reorder routes across all 11 infrastructure layers with multi-environment filtering and SSRF-validated deployment URLs.
+  - Built Google-style `InfrastructurePanel` and `DocumentationPanel` (private Markdown notes & links) wired into `/projects/[projectId]`.
+  - Verified `typecheck`, `lint`, `build`, unit tests (6/6), and integration tests (`infrastructure.test.ts` passed).
+- **Next Phase:** Phase 6 — GitHub App Integration.

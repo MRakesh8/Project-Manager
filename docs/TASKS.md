@@ -37,9 +37,9 @@ Status Legend: `NOT STARTED` | `IN PROGRESS` | `TESTING` | `BLOCKED` | `COMPLETE
 - [x] `P4-02` Implement sensitive payload separation & AES-256-GCM encryption helper — `COMPLETED`
 - [x] `P4-03` Implement technology & integration dashboard tabs and forms — `COMPLETED`
 
-## Phase 5 — Infrastructure Management (`NOT STARTED`)
-- [ ] `P5-01` Implement infrastructure CRUD APIs across FE/BE/DB/hosting/other layers
-- [ ] `P5-02` Implement multi-environment infrastructure UI on project detail
+## Phase 5 — Infrastructure Management (`COMPLETED`)
+- [x] `P5-01` Implement infrastructure CRUD APIs across FE/BE/DB/hosting/other layers — `COMPLETED`
+- [x] `P5-02` Implement multi-environment infrastructure UI on project detail — `COMPLETED`
 
 ## Phase 6 — GitHub App Integration (`NOT STARTED`)
 - [ ] `P6-01` Implement GitHub App JWT/token client, repo discovery, safe manifest & README parser

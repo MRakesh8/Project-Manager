@@ -10,6 +10,7 @@ import type { ApiEnv } from './config/env.js';
 import { createErrorHandler } from './middleware/error-handler.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { createGoogleOidcService, type GoogleOidcService } from './modules/auth/google-oidc.js';
+import { createInfrastructureRouter } from './modules/infrastructure/infrastructure.routes.js';
 import { createIntegrationRouter } from './modules/integrations/integration.routes.js';
 import { createProjectRouter } from './modules/projects/project.routes.js';
 import { createTechnologyRouter } from './modules/technologies/technology.routes.js';
@@ -85,6 +86,7 @@ export function createApp(env: ApiEnv, deps: AppDependencies = {}): Express {
     app.use('/api/v1/workspaces', createWorkspaceRouter(deps.db));
     app.use('/api/v1/projects/:projectId/technologies', createTechnologyRouter(deps.db));
     app.use('/api/v1/projects/:projectId/integrations', createIntegrationRouter(deps.db, env));
+    app.use('/api/v1/projects/:projectId/infrastructure', createInfrastructureRouter(deps.db));
     app.use('/api/v1/projects', createProjectRouter(deps.db));
   }
 

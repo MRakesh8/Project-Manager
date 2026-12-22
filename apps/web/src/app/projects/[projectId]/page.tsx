@@ -14,6 +14,11 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { WorkspaceShell } from '@/components/layout/workspace-shell';
+import { DocumentationPanel } from '@/components/projects/documentation-panel';
+import {
+  InfrastructurePanel,
+  type InfrastructureItem,
+} from '@/components/projects/infrastructure-panel';
 import {
   IntegrationsPanel,
   type IntegrationItem,
@@ -46,7 +51,7 @@ interface ProjectDetail {
   tags: string[];
   technologies: TechnologyItem[];
   integrations: IntegrationItem[];
-  infrastructure: Array<{ id: string; layer: string; provider: string; environmentLabel: string }>;
+  infrastructure: InfrastructureItem[];
   links: Array<{ id: string; label: string; url: string; linkType: string }>;
   notes: Array<{ id: string; title: string; contentMarkdown: string; updatedAt: string }>;
   createdAt: string;
@@ -266,10 +271,16 @@ export default function ProjectDetailPage() {
                   <IntegrationsPanel projectId={project.id} items={project.integrations} />
                 )}
 
-                {(activeTab === 'infrastructure' || activeTab === 'documentation') && (
-                  <p className="text-sm text-muted-foreground">
-                    Detailed management controls for {activeTab} will render here.
-                  </p>
+                {activeTab === 'infrastructure' && (
+                  <InfrastructurePanel projectId={project.id} items={project.infrastructure} />
+                )}
+
+                {activeTab === 'documentation' && (
+                  <DocumentationPanel
+                    projectId={project.id}
+                    notes={project.notes}
+                    links={project.links}
+                  />
                 )}
               </div>
             </div>
