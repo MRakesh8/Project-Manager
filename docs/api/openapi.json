@@ -1,0 +1,42 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DevVault API",
+    "version": "1.0.0",
+    "description": "Multi-User Developer Project Management & GitHub Intelligence SaaS REST API"
+  },
+  "servers": [
+    { "url": "/api/v1", "description": "Authenticated Workspace API v1" },
+    { "url": "/public/v1", "description": "Read-Only Public Portfolio API v1" }
+  ],
+  "paths": {
+    "/health": { "get": { "summary": "Service health check" } },
+    "/auth/google": { "get": { "summary": "Initiate Google OIDC login" } },
+    "/auth/google/callback": { "get": { "summary": "Google OIDC callback" } },
+    "/auth/google/verify": { "post": { "summary": "Verify Google ID token" } },
+    "/auth/me": { "get": { "summary": "Current user & workspaces" } },
+    "/auth/logout": { "post": { "summary": "Revoke active session" } },
+    "/auth/sessions": { "get": { "summary": "List active user sessions" } },
+    "/workspaces": { "get": { "summary": "List user workspaces" } },
+    "/workspaces/{workspaceId}": { "get": { "summary": "Get workspace" }, "patch": { "summary": "Update workspace" } },
+    "/projects/summary": { "get": { "summary": "Dashboard KPI summary & activity" } },
+    "/projects": { "get": { "summary": "List workspace projects" }, "post": { "summary": "Create project" } },
+    "/projects/{projectId}": { "get": { "summary": "Get project details" }, "patch": { "summary": "Update project" }, "delete": { "summary": "Delete project" } },
+    "/projects/{projectId}/archive": { "post": { "summary": "Archive project" } },
+    "/projects/{projectId}/restore": { "post": { "summary": "Restore archived project" } },
+    "/projects/{projectId}/duplicate": { "post": { "summary": "Duplicate project as draft" } },
+    "/projects/{projectId}/technologies": { "get": { "summary": "List technologies" }, "post": { "summary": "Add technology" } },
+    "/projects/{projectId}/integrations": { "get": { "summary": "List integrations (secrets redacted)" }, "post": { "summary": "Add integration" } },
+    "/projects/{projectId}/infrastructure": { "get": { "summary": "List infrastructure records" }, "post": { "summary": "Add infrastructure record" } },
+    "/github/install": { "get": { "summary": "Get GitHub App install URL & installations" } },
+    "/github/repositories": { "get": { "summary": "Discover installation repositories" } },
+    "/github/import": { "post": { "summary": "Import selected repositories as drafts" } },
+    "/github/sync": { "post": { "summary": "Trigger manual repository sync" } },
+    "/github/webhooks": { "post": { "summary": "HMAC-SHA256 verified GitHub App webhook receiver" } },
+    "/portfolio/integrations": { "get": { "summary": "List portfolio connections" }, "post": { "summary": "Create portfolio connection" } },
+    "/portfolio/verify-domain": { "post": { "summary": "Verify domain ownership (SSRF-hardened)" } },
+    "/portfolio/integrations/{integrationId}/publish": { "post": { "summary": "Publish project to portfolio" } },
+    "/portfolio/integrations/{integrationId}/hide": { "post": { "summary": "Hide project from portfolio" } },
+    "/portfolio/{publicId}/projects": { "get": { "summary": "Public read-only portfolio feed (/public/v1)" } }
+  }
+}

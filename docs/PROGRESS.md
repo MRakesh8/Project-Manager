@@ -77,3 +77,12 @@
   - Enforced conditional project detail tabs (`GitHub Sync` and `Portfolio Publishing` only appear when connected/applicable).
   - Verified `typecheck`, `lint`, unit (10/10), integration (7/7), and Next.js production build across all 10 routes.
 - **Next Phase:** Phase 9 — Security Hardening.
+
+## 2026-12-22 — Phase 9: Security Hardening
+- **Status:** `COMPLETED`
+- **Summary:**
+  - Created `SECURITY.md`, root `THREAT_MODEL.md`, `docs/security/DATA_PROTECTION.md`, `docs/security/INCIDENT_RESPONSE.md`, and `docs/api/openapi.json`.
+  - Added Next.js security headers (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`) and mapped invalid OIDC token checks to HTTP `401`.
+  - Ran `pnpm audit --prod`, upgraded `drizzle-orm` to `^0.45.2`, and documented explicit mitigations for `next > postcss` (build-time only) and `zod` v3 (`1mb` JSON body cap + `.max()` bounds) in `docs/KNOWN_ISSUES.md`.
+  - Verified `tests/security/security-hardening.test.ts` plus full unit and integration suites.
+- **Next Phase:** Phase 10 — Complete QA and E2E.

@@ -57,9 +57,9 @@ Status Legend: `NOT STARTED` | `IN PROGRESS` | `TESTING` | `BLOCKED` | `COMPLETE
 - [x] `P8-01` Complete landing page, dashboard KPIs, settings pages, notifications — `COMPLETED`
 - [x] `P8-02` Complete responsive layout, skeletons, empty/error states, accessibility polish — `COMPLETED`
 
-## Phase 9 — Security Hardening (`NOT STARTED`)
-- [ ] `P9-01` Audit RLS, auth, cookies, CORS, CSRF, SSRF, webhooks, encryption, logs
-- [ ] `P9-02` Run `pnpm audit`, create `SECURITY.md`, incident response & data protection docs
+## Phase 9 — Security Hardening (`COMPLETED`)
+- [x] `P9-01` Audit RLS, auth, cookies, CORS, CSRF, SSRF, webhooks, encryption, logs — `COMPLETED`
+- [x] `P9-02` Run `pnpm audit`, create `SECURITY.md`, incident response & data protection docs — `COMPLETED`
 
 ## Phase 10 — Complete QA and E2E (`NOT STARTED`)
 - [ ] `P10-01` Execute full unit, integration, security, and Playwright E2E test suites

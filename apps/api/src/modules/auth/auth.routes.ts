@@ -146,10 +146,15 @@ export function createAuthRouter(
         throw new AppError(503, ERROR_CODES.INTERNAL_ERROR, 'GOOGLE_CLIENT_ID is not configured');
       }
 
-      const identity = await googleOidc.verifyIdToken({
-        idToken: body.idToken,
-        clientId,
-      });
+      let identity;
+      try {
+        identity = await googleOidc.verifyIdToken({
+          idToken: body.idToken,
+          clientId,
+        });
+      } catch {
+        throw new AppError(401, ERROR_CODES.UNAUTHORIZED, 'Invalid or unverified Google ID token');
+      }
 
       const session = await authService.authenticateWithGoogleIdentity(identity, {
         ipAddress: req.ip,
