@@ -15,10 +15,18 @@ import { useParams, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { WorkspaceShell } from '@/components/layout/workspace-shell';
 import {
+  IntegrationsPanel,
+  type IntegrationItem,
+} from '@/components/projects/integrations-panel';
+import {
   ProjectFormModal,
   type ProjectFormSubmitData,
 } from '@/components/projects/project-form-modal';
 import { DevStatusBadge, PubStatusBadge } from '@/components/projects/status-badges';
+import {
+  TechnologiesPanel,
+  type TechnologyItem,
+} from '@/components/projects/technologies-panel';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { useToast } from '@/components/ui/toast';
 import { apiFetch } from '@/lib/api-client';
@@ -36,8 +44,8 @@ interface ProjectDetail {
   importSource: string;
   archivedAt: string | null;
   tags: string[];
-  technologies: Array<{ id: string; name: string; category: string; version: string | null }>;
-  integrations: Array<{ id: string; name: string; category: string; provider: string | null }>;
+  technologies: TechnologyItem[];
+  integrations: IntegrationItem[];
   infrastructure: Array<{ id: string; layer: string; provider: string; environmentLabel: string }>;
   links: Array<{ id: string; label: string; url: string; linkType: string }>;
   notes: Array<{ id: string; title: string; contentMarkdown: string; updatedAt: string }>;
@@ -250,7 +258,15 @@ export default function ProjectDetailPage() {
                   </div>
                 )}
 
-                {activeTab !== 'overview' && (
+                {activeTab === 'technologies' && (
+                  <TechnologiesPanel projectId={project.id} items={project.technologies} />
+                )}
+
+                {activeTab === 'integrations' && (
+                  <IntegrationsPanel projectId={project.id} items={project.integrations} />
+                )}
+
+                {(activeTab === 'infrastructure' || activeTab === 'documentation') && (
                   <p className="text-sm text-muted-foreground">
                     Detailed management controls for {activeTab} will render here.
                   </p>

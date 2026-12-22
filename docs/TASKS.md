@@ -32,10 +32,10 @@ Status Legend: `NOT STARTED` | `IN PROGRESS` | `TESTING` | `BLOCKED` | `COMPLETE
 - [x] `P3-02` Implement archive, restore, duplicate, search, filter, sort, pagination, activity logs — `COMPLETED`
 - [x] `P3-03` Implement project list, detail, create, edit UI & unit/integration tests — `COMPLETED`
 
-## Phase 4 — Technology and Integration Registry (`NOT STARTED`)
-- [ ] `P4-01` Implement technology & integration CRUD APIs + custom categories + reorder
-- [ ] `P4-02` Implement sensitive payload separation & AES-256-GCM encryption helper
-- [ ] `P4-03` Implement technology & integration dashboard tabs and forms
+## Phase 4 — Technology and Integration Registry (`COMPLETED`)
+- [x] `P4-01` Implement technology & integration CRUD APIs + custom categories + reorder — `COMPLETED`
+- [x] `P4-02` Implement sensitive payload separation & AES-256-GCM encryption helper — `COMPLETED`
+- [x] `P4-03` Implement technology & integration dashboard tabs and forms — `COMPLETED`
 
 ## Phase 5 — Infrastructure Management (`NOT STARTED`)
 - [ ] `P5-01` Implement infrastructure CRUD APIs across FE/BE/DB/hosting/other layers

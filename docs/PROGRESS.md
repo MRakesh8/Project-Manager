@@ -35,3 +35,12 @@
   - Built Google Material 3 / Workspace UI shell (`WorkspaceShell`, light/dark theme toggle, omnibox search, `/login`, `/dashboard`, `/projects`, `/projects/[projectId]`, `ProjectFormModal`, `ConfirmDialog`, `ToastProvider`).
   - Verified `typecheck`, `lint`, `build`, unit tests (6/6), and integration tests (`projects.test.ts` passed).
 - **Next Phase:** Phase 4 — Technology and Integration Registry.
+
+## 2026-12-22 — Phase 4: Technology and Integration Registry
+- **Status:** `COMPLETED`
+- **Summary:**
+  - Implemented normalized CRUD & reorder endpoints for `/api/v1/projects/:projectId/technologies` and `/api/v1/projects/:projectId/integrations` with standard + custom categories, URL validation, and search/category filtering.
+  - Enforced strict sensitive-data separation: integration `secretValue` is encrypted with AES-256-GCM (`encryptedSecretPayload`) and never projected in list, get, or project detail responses (`hasSecretRef` boolean only).
+  - Built Google-style `TechnologiesPanel` and `IntegrationsPanel` UI components wired into `/projects/[projectId]`.
+  - Verified `typecheck`, `lint`, `build`, and integration test (`tech-and-integrations.test.ts` passed).
+- **Next Phase:** Phase 5 — Infrastructure Management.
