@@ -65,8 +65,8 @@ Status Legend: `NOT STARTED` | `IN PROGRESS` | `TESTING` | `BLOCKED` | `COMPLETE
 - [x] `P10-01` Execute full unit, integration, security, and full-stack E2E test suites — `COMPLETED`
 - [x] `P10-02` Produce `docs/QA_REPORT.md` — `COMPLETED`
 
-## Phase 11 — Production Deployment Preparation (`NOT STARTED`)
-- [ ] `P11-01` Prepare Vercel, Render API/Worker, Neon, Redis configs, CI workflows, rollback & checklists
+## Phase 11 — Production Deployment Preparation (`COMPLETED`)
+- [x] `P11-01` Prepare Vercel, Render API/Worker, Neon, Redis configs, CI workflows, rollback & checklists — `COMPLETED`
 
 ## Phase 12 — Production Deployment and Verification (`BLOCKED` — awaiting user authorization & credentials)
 - [ ] `P12-01` User authorization, credentials provisioning, and live deployment verification
