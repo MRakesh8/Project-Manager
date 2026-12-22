@@ -61,9 +61,9 @@ Status Legend: `NOT STARTED` | `IN PROGRESS` | `TESTING` | `BLOCKED` | `COMPLETE
 - [x] `P9-01` Audit RLS, auth, cookies, CORS, CSRF, SSRF, webhooks, encryption, logs — `COMPLETED`
 - [x] `P9-02` Run `pnpm audit`, create `SECURITY.md`, incident response & data protection docs — `COMPLETED`
 
-## Phase 10 — Complete QA and E2E (`NOT STARTED`)
-- [ ] `P10-01` Execute full unit, integration, security, and Playwright E2E test suites
-- [ ] `P10-02` Produce `docs/QA_REPORT.md`
+## Phase 10 — Complete QA and E2E (`COMPLETED`)
+- [x] `P10-01` Execute full unit, integration, security, and full-stack E2E test suites — `COMPLETED`
+- [x] `P10-02` Produce `docs/QA_REPORT.md` — `COMPLETED`
 
 ## Phase 11 — Production Deployment Preparation (`NOT STARTED`)
 - [ ] `P11-01` Prepare Vercel, Render API/Worker, Neon, Redis configs, CI workflows, rollback & checklists

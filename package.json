@@ -16,10 +16,11 @@
     "build": "pnpm -r --workspace-concurrency=1 build",
     "lint": "pnpm -r lint",
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm test:unit && pnpm test:integration",
+    "test": "pnpm test:unit && pnpm test:integration && pnpm test:security",
     "test:unit": "vitest run tests/unit packages/*/src apps/*/src",
     "test:integration": "vitest run tests/integration",
     "test:security": "vitest run tests/security",
+    "test:e2e": "vitest run tests/e2e",
     "db:generate": "pnpm --filter @devvault/database db:generate",
     "db:migrate": "pnpm --filter @devvault/database db:migrate",
     "clean": "pnpm -r clean"
