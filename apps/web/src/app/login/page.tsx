@@ -9,14 +9,36 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleGoogleSignIn = () => {
+  const handleGoogleSignIn = async () => {
     setError(null);
     setLoading(true);
+
+    const isRemoteBrowser =
+      typeof window !== 'undefined' &&
+      window.location.hostname !== 'localhost' &&
+      window.location.hostname !== '127.0.0.1';
+
+    if (isRemoteBrowser && API_BASE_URL.includes('localhost')) {
+      setLoading(false);
+      setError(
+        'Backend API URL (NEXT_PUBLIC_API_URL) is not configured yet on Vercel. Deploy the Render backend API and set NEXT_PUBLIC_API_URL before signing in.',
+      );
+      return;
+    }
+
     try {
+      const healthRes = await fetch(`${API_BASE_URL}/api/v1/health`, {
+        credentials: 'include',
+      });
+      if (!healthRes.ok) {
+        throw new Error(`API returned status ${healthRes.status}`);
+      }
       window.location.href = `${API_BASE_URL}/api/v1/auth/google`;
     } catch {
       setLoading(false);
-      setError('Unable to reach authentication service. Verify NEXT_PUBLIC_API_URL.');
+      setError(
+        `Cannot reach backend API at ${API_BASE_URL}. Verify the Render API service is running and CORS_ORIGINS includes this domain.`,
+      );
     }
   };
 
@@ -39,14 +61,14 @@ export default function LoginPage() {
         </p>
 
         {error && (
-          <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+          <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs leading-relaxed text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
             {error}
           </div>
         )}
 
         <button
           type="button"
-          onClick={handleGoogleSignIn}
+          onClick={() => void handleGoogleSignIn()}
           disabled={loading}
           className="mt-6 flex w-full items-center justify-center gap-3 rounded-full border border-border bg-card px-5 py-3 text-sm font-medium shadow-sm transition hover:bg-muted disabled:opacity-60"
         >
@@ -68,7 +90,7 @@ export default function LoginPage() {
               d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
             />
           </svg>
-          {loading ? 'Redirecting to Google...' : 'Continue with Google'}
+          {loading ? 'Connecting to DevVault Auth...' : 'Continue with Google'}
         </button>
 
         <div className="mt-6 flex items-center gap-2 rounded-xl bg-muted/60 px-3.5 py-2.5 text-xs text-muted-foreground">
